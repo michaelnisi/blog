@@ -1,6 +1,4 @@
-## Xcode
-
-### Have Xcode use system git for Swift Package resolution
+# Have Xcode use system git for Swift Package resolution
 
 Xcode's built-in git ignores your git and SSH config. It works without setup, but it breaks with setups that rely on that config, such as multiple GitHub accounts, SSH host aliases or `insteadOf` URL rewrites.
 
