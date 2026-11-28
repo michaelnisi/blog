@@ -1,9 +1,14 @@
 title: Michael Nisi
 description: Notes on Swift and Xcode
-remote_theme: patdryburgh/hitchens
+remote_theme: jekyll/minima
+
+minima:
+  skin: auto
 
 plugins:
   - jekyll-remote-theme
+  - jekyll-feed
+  - jekyll-seo-tag
 
 exclude:
   - README.md
