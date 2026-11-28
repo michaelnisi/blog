@@ -1,2 +1,9 @@
 title: Michael Nisi
-theme: jekyll-theme-minimal
+description: Notes on Swift and Xcode
+remote_theme: patdryburgh/hitchens
+
+plugins:
+  - jekyll-remote-theme
+
+exclude:
+  - README.md

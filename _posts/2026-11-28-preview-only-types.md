@@ -1,4 +1,7 @@
-# 📱 SwiftUI Preview-Only Types: Avoiding Build Issues in Staging and Release
+---
+layout: post
+title: "📱 SwiftUI Preview-Only Types: Avoiding Build Issues in Staging and Release"
+---
 
 Working with SwiftUI previews is one of the best parts of iOS development — but if you’ve ever run into mysterious build errors in staging or release builds, especially when using preview-only models or test data, you're not alone.
 
