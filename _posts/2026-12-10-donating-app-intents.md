@@ -29,7 +29,7 @@ try? await IntentDonationManager.shared.donate(
 )
 ```
 
-Don't donate from inside `perform()`. The system already donates the intents it runs, so you'd count the action twice.
+The system calls your intent's `perform()` when someone runs the intent through Siri, Shortcuts, Spotlight or an App Shortcut, and it donates those runs itself. So don't donate an intent from its own `perform()`, or each run counts twice. Donate from your UI code, where the system can't see what happened.
 
 ## Sync or async
 
