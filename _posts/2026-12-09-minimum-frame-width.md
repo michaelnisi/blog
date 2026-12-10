@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Link: Prevent layout overflow with a minimum frame width in SwiftUI"
+title: "Prevent layout overflow with a minimum frame width in SwiftUI"
 link: https://nilcoalescing.com/blog/PreventLayoutOverflowWithAMinimumFrameWidthInSwiftUI/
 ---
 
