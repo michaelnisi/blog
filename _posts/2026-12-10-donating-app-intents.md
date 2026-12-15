@@ -1,6 +1,11 @@
 ---
 layout: post
 title: "Donate App Intents for actions people take in your app"
+image:
+  path: /assets/images/donating-app-intents.png
+  width: 1200
+  height: 630
+  alt: Three layered, colorful app tiles surrounded by dimmed system icons on a black grid
 ---
 
 Siri Suggestions, Spotlight and the Lock Screen suggest actions based on what people did before. They learn this from donations: app intents your app hands to `IntentDonationManager` after an action happens.
