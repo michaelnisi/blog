@@ -117,3 +117,10 @@ The new Swift `#Preview` macro offers a cleaner, safer way to define self-contai
 | `#if DEBUG`   | ✅                | ❌                | ❌            | ❌ Risky           |
 | Custom Flags  | ✅                | ✅                | ❌            | ⚠️ Requires setup |
 | `#Preview {}` | ✅                | ✅                | ✅            | ✅ Best choice     |
+
+## Learn more
+
+- [Previews in Xcode](https://developer.apple.com/documentation/swiftui/previews-in-xcode)
+- [Build settings reference: Active Compilation Conditions](https://developer.apple.com/documentation/xcode/build-settings-reference#Active-Compilation-Conditions)
+- [Conditional Compilation Block](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/statements/#Conditional-Compilation-Block), The Swift Programming Language
+- [Build programmatic UI with Xcode Previews](https://developer.apple.com/videos/play/wwdc2023/10252/), WWDC23

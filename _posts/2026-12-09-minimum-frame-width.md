@@ -17,3 +17,7 @@ Image(recipePhoto)
 ```
 
 [Read it on Nil Coalescing →]({{ page.link }})
+
+## Learn more
+
+- [`frame(minWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:)`](<https://developer.apple.com/documentation/swiftui/view/frame(minwidth:idealwidth:maxwidth:minheight:idealheight:maxheight:alignment:)>)

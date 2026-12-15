@@ -58,3 +58,12 @@ At the call site an attached macro and a property wrapper can look identical. A 
 ## Which one to use
 
 Use a property wrapper for reusable get and set logic on a single property. Use a macro when you need to generate declarations or conformances, or change a whole type at once.
+
+## Learn more
+
+- [Property Wrappers](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/properties/#Property-Wrappers), The Swift Programming Language
+- [Macros](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/macros/), The Swift Programming Language
+- [Applying Macros](https://developer.apple.com/documentation/swift/applying-macros)
+- [`Observable()`](<https://developer.apple.com/documentation/observation/observable()>)
+- [Write Swift macros](https://developer.apple.com/videos/play/wwdc2023/10166/), WWDC23
+- [Expand on Swift macros](https://developer.apple.com/videos/play/wwdc2023/10167/), WWDC23

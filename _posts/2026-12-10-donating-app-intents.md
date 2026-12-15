@@ -54,3 +54,11 @@ try await IntentDonationManager.shared.deleteDonations(
 ## Keep identifiers stable
 
 A donation replays an intent by its type name, with entity IDs and enum raw values stored as its parameters. If you rename the intent, change how an `AppEntity` builds its `id` or renumber an `AppEnum`, existing donations stop working.
+
+## Learn more
+
+- [`IntentDonationManager`](https://developer.apple.com/documentation/appintents/intentdonationmanager)
+- [`deleteDonations(matching:)`](<https://developer.apple.com/documentation/appintents/intentdonationmanager/deletedonations(matching:)>)
+- [`IntentDonationMatchingPredicate`](https://developer.apple.com/documentation/appintents/intentdonationmatchingpredicate)
+- [`PredictableIntent`](https://developer.apple.com/documentation/appintents/predictableintent)
+- [What's new in App Intents](https://developer.apple.com/videos/play/wwdc2024/10134/), WWDC24
