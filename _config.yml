@@ -13,3 +13,13 @@ plugins:
 
 exclude:
   - README.md
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/images/share.jpg
+        width: 1200
+        height: 630
+        alt: Close-up of the hash key on a German mechanical keyboard
