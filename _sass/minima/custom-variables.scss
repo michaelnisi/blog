@@ -1,0 +1,15 @@
+// Overrides for minima's typography and layout variables.
+//
+// Colors can't be overridden here: assets/css/style.scss imports the skin
+// before this file, so the skin has already emitted its --minima-* custom
+// properties. See custom-styles.scss for the palette.
+
+$base-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+$code-font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+$base-font-size:   17px;
+$small-font-size:  $base-font-size * 0.875;
+$base-line-height: 1.65;
+
+// Narrower than minima's default for a comfortable reading measure.
+$content-width:    720px;

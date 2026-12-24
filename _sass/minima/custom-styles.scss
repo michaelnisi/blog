@@ -1,0 +1,378 @@
+// Works in Preview: a clean, Apple-developer look on top of minima.
+//
+// Loaded last by minima, so everything here wins over the theme.
+// Colors are set by redefining minima's --minima-* custom properties
+// (the skin emits them before custom-variables.scss is read), plus a few
+// of our own --wip-* properties.
+
+
+// Palette
+// -------
+
+:root {
+  --minima-brand-color:            #6e6e73;
+  --minima-brand-color-light:      #e5e5ea;
+  --minima-brand-color-dimmed:     #6e6e73;
+  --minima-brand-color-dark:       #1d1d1f;
+
+  --minima-site-title-color:       #1d1d1f;
+
+  --minima-heading-color:          #000000;
+  --minima-text-color:             #1d1d1f;
+  --minima-background-color:       #ffffff;
+  --minima-code-background-color:  #f5f5f7;
+
+  --minima-link-base-color:        #d4491a;
+  --minima-link-visited-color:     #d4491a;
+  --minima-link-hover-color:       #a8360f;
+
+  --minima-border-color-01:        #e5e5ea;
+  --minima-border-color-02:        #d1d1d6;
+  --minima-border-color-03:        #1d1d1f;
+
+  --minima-table-text-color:       #1d1d1f;
+  --minima-table-zebra-color:      #fafafa;
+  --minima-table-header-bg-color:  #f5f5f7;
+  --minima-table-header-border:    #d1d1d6;
+  --minima-table-border-color:     #e5e5ea;
+
+  // Swift orange, slightly darkened from the logo for contrast on white.
+  --wip-accent:       #d4491a;
+  --wip-accent-soft:  rgba(240, 81, 56, 0.35);
+  --wip-accent-tint:  rgba(240, 81, 56, 0.18);
+  --wip-meta:         #6e6e73;
+
+  // Syntax colors after Xcode's "Default (Light)" theme.
+  --wip-syntax-plain:     #1d1d1f;
+  --wip-syntax-comment:   #5d6c79;
+  --wip-syntax-keyword:   #9b2393;
+  --wip-syntax-type:      #0b4f79;
+  --wip-syntax-function:  #326d74;
+  --wip-syntax-string:    #c41a16;
+  --wip-syntax-number:    #1c00cf;
+  --wip-syntax-attribute: #815f03;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --minima-brand-color:            #98989d;
+    --minima-brand-color-light:      #2c2c2e;
+    --minima-brand-color-dimmed:     #98989d;
+    --minima-brand-color-dark:       #e5e5e7;
+
+    --minima-site-title-color:       #f5f5f7;
+
+    --minima-heading-color:          #ffffff;
+    --minima-text-color:             #e5e5e7;
+    --minima-background-color:       #111113;
+    --minima-code-background-color:  #1c1c1e;
+
+    --minima-link-base-color:        #ff7a45;
+    --minima-link-visited-color:     #ff7a45;
+    --minima-link-hover-color:       #ff9a70;
+
+    --minima-border-color-01:        #2c2c2e;
+    --minima-border-color-02:        #3a3a3c;
+    --minima-border-color-03:        #e5e5e7;
+
+    --minima-table-text-color:       #e5e5e7;
+    --minima-table-zebra-color:      #18181a;
+    --minima-table-header-bg-color:  #1c1c1e;
+    --minima-table-header-border:    #3a3a3c;
+    --minima-table-border-color:     #2c2c2e;
+
+    --wip-accent:       #ff7a45;
+    --wip-accent-soft:  rgba(255, 122, 69, 0.4);
+    --wip-accent-tint:  rgba(255, 122, 69, 0.28);
+    --wip-meta:         #98989d;
+
+    // Syntax colors after Xcode's "Default (Dark)" theme.
+    --wip-syntax-plain:     #e5e5e7;
+    --wip-syntax-comment:   #7f8c98;
+    --wip-syntax-keyword:   #fc5fa3;
+    --wip-syntax-type:      #5dd8ff;
+    --wip-syntax-function:  #67b7a4;
+    --wip-syntax-string:    #fc6a5d;
+    --wip-syntax-number:    #d0bf69;
+    --wip-syntax-attribute: #bf8555;
+  }
+}
+
+
+// Base
+// ----
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+::selection {
+  background-color: var(--wip-accent-tint);
+}
+
+hr {
+  height: 1px;
+  border: 0;
+  background-color: var(--minima-border-color-01);
+  margin: $spacing-unit * 1.5 0;
+}
+
+blockquote {
+  color: var(--wip-meta);
+  border-left: 3px solid var(--wip-accent);
+  font-size: 1rem;
+  font-style: normal;
+  letter-spacing: normal;
+  padding-left: 1rem;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+
+// Links
+// -----
+
+a {
+  text-decoration: none;
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.post-content a {
+  text-decoration: underline;
+  text-decoration-color: var(--wip-accent-soft);
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.15s ease;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+
+// Header
+// ------
+
+.site-header {
+  border-top: 0;
+  border-bottom: 1px solid var(--minima-border-color-01);
+}
+
+.site-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+
+  &,
+  &:visited {
+    color: var(--minima-site-title-color);
+  }
+
+  // A small Swift-orange caret in front of the title.
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 0.55em;
+    height: 0.55em;
+    margin-right: 0.5em;
+    border-radius: 0.15em;
+    background-color: var(--wip-accent);
+    vertical-align: 0.05em;
+  }
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.site-nav .page-link {
+  color: var(--wip-meta);
+
+  &:hover {
+    color: var(--minima-text-color);
+  }
+}
+
+
+// Home: post list
+// ---------------
+
+.page-content {
+  padding: $spacing-unit * 1.5 0;
+}
+
+.post-list-heading {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--wip-meta);
+}
+
+.post-list > li {
+  margin-bottom: $spacing-unit * 1.1;
+
+  h3 {
+    margin-top: 0.2rem;
+    margin-bottom: 0;
+  }
+}
+
+.post-list .post-meta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--wip-meta);
+}
+
+.post-link {
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+
+  &,
+  &:visited {
+    color: var(--minima-heading-color);
+  }
+
+  &:hover {
+    color: var(--wip-accent);
+    text-decoration: none;
+  }
+}
+
+
+// Post
+// ----
+
+.post-header {
+  text-align: left;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: $spacing-unit * 1.25;
+}
+
+.post-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.post-header .post-meta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--wip-meta);
+}
+
+.post-content {
+  h2 {
+    font-size: 1.6rem;
+    margin-top: $spacing-unit * 1.5;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+}
+
+@media screen and (max-width: $on-palm) {
+  .post-title {
+    font-size: 1.9rem;
+  }
+}
+
+
+// Footer
+// ------
+
+.site-footer {
+  font-size: 0.85rem;
+  color: var(--wip-meta);
+}
+
+.footer-heading {
+  font-size: 0.9rem;
+  color: var(--minima-text-color);
+}
+
+
+// Code
+// ----
+
+code {
+  font-size: 0.86em;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.15em 0.35em;
+}
+
+pre,
+div.highlight,
+figure.highlight {
+  border-radius: 10px;
+}
+
+pre {
+  border: 1px solid var(--minima-border-color-01);
+  padding: 16px 18px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  overflow-x: auto;
+
+  > code {
+    padding: 0;
+    font-size: inherit;
+    border-radius: 0;
+  }
+}
+
+div.highlight,
+figure.highlight {
+  margin-bottom: $spacing-unit * 0.75;
+}
+
+
+// Syntax highlighting (Rouge tokens)
+// ----------------------------------
+
+.highlight {
+  color: var(--wip-syntax-plain);
+
+  .n, .nx, .p, .o, .ow, .w { color: var(--wip-syntax-plain) }
+
+  .c, .c1, .cm, .cp, .cs, .cd { color: var(--wip-syntax-comment); font-style: normal }
+
+  .k, .kc, .kd, .kn, .kp, .kr { color: var(--wip-syntax-keyword); font-weight: 600 }
+
+  .kt, .nc, .nn, .ne, .bp { color: var(--wip-syntax-type) }
+
+  .nf, .fm, .nb, .nv, .vc, .vg, .vi, .vm { color: var(--wip-syntax-function) }
+
+  .na, .nd, .nl, .nt, .ni { color: var(--wip-syntax-attribute) }
+
+  .no { color: var(--wip-syntax-type) }
+
+  .s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx, .dl { color: var(--wip-syntax-string) }
+
+  .m, .mb, .mf, .mh, .mi, .il, .mo { color: var(--wip-syntax-number) }
+
+  .lineno, .gl { color: var(--wip-syntax-comment) }
+  .hll { background-color: var(--wip-accent-tint) }
+}
