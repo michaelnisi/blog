@@ -316,11 +316,24 @@ a {
 // Code
 // ----
 
-code {
+// Also match minima's `code.highlighter-rouge`, which otherwise wins on
+// specificity and adds a border.
+code,
+code.highlighter-rouge {
   font-size: 0.86em;
   border: 0;
   border-radius: 6px;
   padding: 0.15em 0.35em;
+}
+
+// Inline code in headings: smaller and lighter, so it doesn't dominate.
+h1, h2, h3, h4, h5, h6 {
+  code,
+  code.highlighter-rouge {
+    font-size: 0.75em;
+    font-weight: 500;
+    vertical-align: 0.08em;
+  }
 }
 
 pre,
