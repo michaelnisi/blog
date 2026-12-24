@@ -343,7 +343,7 @@ figure.highlight {
 }
 
 pre {
-  border: 1px solid var(--minima-border-color-01);
+  border: 0;
   padding: 16px 18px;
   font-size: 0.85rem;
   line-height: 1.55;
@@ -356,8 +356,10 @@ pre {
   }
 }
 
+// minima adds a border to the outer box; code blocks are background only.
 div.highlight,
 figure.highlight {
+  border: 0;
   margin-bottom: $spacing-unit * 0.75;
 }
 
