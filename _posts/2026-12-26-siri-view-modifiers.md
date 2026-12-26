@@ -16,7 +16,25 @@ The three `appEntity` modifiers arrived with the Xcode 27 SDK, but Apple lists t
 
 ## Say what a view shows
 
-`appEntityIdentifier(_:)` is the one to start with. Put it on the view that shows the entity:
+An `AppEntity` describes a piece of your app's content, such as a playlist, in a form the system understands. It has a stable `id`, a name to display and a query that finds entities by their `id`:
+
+```swift
+struct PlaylistEntity: AppEntity {
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Playlist"
+    static let defaultQuery = PlaylistQuery()
+
+    let id: UUID
+
+    @Property(title: "Title")
+    var title: String
+
+    var displayRepresentation: DisplayRepresentation {
+        DisplayRepresentation(title: "\(title)")
+    }
+}
+```
+
+`appEntityIdentifier(_:)` links a view to one of these entities. It takes an `EntityIdentifier`, which is the entity's type plus its `id`. Put it on the view that shows the entity:
 
 ```swift
 LazyVGrid(columns: columns) {
@@ -145,6 +163,7 @@ This assumes `PlaylistView` annotates itself, `PlaylistEntity` has a `title` pro
 
 ## Learn more
 
+- [`AppEntity`](https://developer.apple.com/documentation/appintents/appentity)
 - [`appEntityIdentifier(_:)`](<https://developer.apple.com/documentation/swiftui/view/appentityidentifier(_:)>)
 - [`onAppIntentExecution(_:perform:)`](<https://developer.apple.com/documentation/swiftui/view/onappintentexecution(_:perform:)>)
 - [`handlesExternalEvents(preferring:allowing:)`](<https://developer.apple.com/documentation/swiftui/view/handlesexternalevents(preferring:allowing:)>)
