@@ -5,7 +5,7 @@ title: "Tell Siri what's on screen"
 
 When someone looks at your app and says "play the third one" or "reply to that", Siri only sees pixels. The data behind them is private to your app. Onscreen awareness closes that gap: you annotate your views with app entity identifiers, and Siri resolves "that" to an entity it can query and act on.
 
-The mechanism isn't new. iOS 18.2 let you attach one entity to an `NSUserActivity`, as long as the entity adopted an assistant schema. iOS 26 dropped the schema requirement for `Transferable` entities. iOS 27 adds view-level annotations, so a screen can describe many entities at once and where each one is.
+The mechanism isn't new. iOS 18.2 let you attach one entity to an `NSUserActivity`, as long as the entity adopted an assistant schema. iOS 26 dropped the schema requirement for `Transferable` entities. The Xcode 27 SDK adds view-level annotations, available back to iOS 18.4, so a screen can describe many entities at once and where each one is.
 
 Every annotation is an `EntityIdentifier`: the entity type plus the same ID your `EntityQuery` uses to find it. Pick the annotation by how many entities the screen shows.
 
