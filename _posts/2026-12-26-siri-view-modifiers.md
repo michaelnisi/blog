@@ -3,7 +3,7 @@ layout: post
 title: "SwiftUI view modifiers for Siri"
 ---
 
-Most App Intents code lives outside your views. A few SwiftUI modifiers connect the two: some tell Siri what a view shows, others let a view react when Siri runs an intent. These are the ones I'd reach for first:
+Most App Intents code lives outside your views. A few SwiftUI modifiers connect the two: some tell Siri what a view shows, others let a view react when Siri runs an intent. Here are some of them:
 
 - `appEntityIdentifier(_:)` says which entity a view shows (iOS 18.4).
 - `appEntityIdentifier(forSelectionType:identifier:)` does the same for a whole `List` (iOS 18.4).
