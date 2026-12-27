@@ -372,6 +372,10 @@ figure.highlight {
 
   .n, .nx, .p, .o, .ow, .w { color: var(--wip-syntax-plain) }
 
+  // Rouge's Swift lexer reads the $ in bindings like $path as an error, which
+  // minima shows in a red box. Style it like the name that follows.
+  .err { color: var(--wip-syntax-plain); background-color: transparent }
+
   .c, .c1, .cm, .cp, .cs, .cd { color: var(--wip-syntax-comment); font-style: normal }
 
   .k, .kc, .kd, .kn, .kp, .kr { color: var(--wip-syntax-keyword); font-weight: 600 }
