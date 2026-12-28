@@ -7,7 +7,7 @@ Read it at https://michaelnisi.github.io/blog/
 ## Recent posts
 
 <!-- recent-posts:start -->
-- [Let a coding agent test your app with Siri](_posts/2026-12-28-siri-evaluations.md)
+- [Testing App Intents with Siri Evaluations](_posts/2026-12-28-siri-evaluations.md)
 - [SwiftUI view modifiers for Siri](_posts/2026-12-26-siri-view-modifiers.md)
 - [Tell Siri what's on screen](_posts/2026-12-16-onscreen-awareness.md)
 - [Property wrappers vs. macros in Swift](_posts/2026-12-15-property-wrappers-vs-macros.md)
