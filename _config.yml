@@ -1,6 +1,8 @@
 title: Works in Preview
 description: Notes on Swift and Xcode
-author: Michael Nisi
+author:
+  name: Michael Nisi
+  url: https://michaelnisi.com
 remote_theme: jekyll/minima
 
 minima:
