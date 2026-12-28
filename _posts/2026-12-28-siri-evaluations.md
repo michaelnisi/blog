@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Let a coding agent test your app with Siri"
+title: "Testing App Intents with Siri Evaluations"
 ---
 
 Trying a request with Siri tells you whether it worked. It doesn't tell you which intent Siri chose, what it passed or why the next phrasing fails. Xcode 27.3 adds Siri Evaluations, a framework that runs scripted conversations through the real Siri and compares what happened with what you expected.
