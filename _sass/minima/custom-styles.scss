@@ -118,11 +118,9 @@ h1, h2, h3, h4, h5, h6 {
   background-color: var(--wip-accent-tint);
 }
 
+// Headings and spacing separate sections, without lines.
 hr {
-  height: 1px;
-  border: 0;
-  background-color: var(--minima-border-color-01);
-  margin: $spacing-unit * 1.5 0;
+  display: none;
 }
 
 blockquote {
@@ -167,8 +165,7 @@ a {
 // ------
 
 .site-header {
-  border-top: 0;
-  border-bottom: 1px solid var(--minima-border-color-01);
+  border: 0;
 }
 
 .site-title {
@@ -303,8 +300,13 @@ a {
 // ------
 
 .site-footer {
+  border-top: 0;
   font-size: 0.85rem;
   color: var(--wip-meta);
+}
+
+.social-media-list li a {
+  border: 0;
 }
 
 .footer-heading {
