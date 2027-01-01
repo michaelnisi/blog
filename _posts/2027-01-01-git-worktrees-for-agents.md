@@ -24,7 +24,9 @@ Keep the main checkout clean and leave it to yourself. It's where you merge and 
 
 ## Pick one place for them
 
-I keep worktrees in a folder next to the repository, named after it:
+An agent that creates worktrees as loose siblings, such as `../sprout-reminders` and `../sprout-pr421`, asks for access every time. Each one is a new path outside the folder it was started in.
+
+So I keep them all in one folder next to the repository, named after it:
 
 ```text
 swift/
@@ -34,15 +36,21 @@ swift/
     └── pr421/
 ```
 
-The repository stays free of nested checkouts, which tools that search folders recursively would otherwise find, and the parent folder doesn't fill up with one sibling per branch.
+Now there's a single path to approve, and it covers worktrees that don't exist yet. In Claude Code, add it to the project's `.claude/settings.local.json`:
 
-It also gives an agent a single path to all worktrees, including those you haven't created yet. An agent working in the main checkout needs access to just one more folder:
-
-```bash
-claude --add-dir ../sprout-worktrees
+```json
+{
+  "permissions": {
+    "additionalDirectories": ["../sprout-worktrees"]
+  }
+}
 ```
 
-With worktrees scattered next to the repository, you'd grant access to each one, or to the parent folder and every other project in it. If you sandbox an agent to the worktrees folder alone, remember that commits still write to the main repository's `.git`, so it needs that path, too.
+For a single session, `claude --add-dir ../sprout-worktrees` does the same. Both grant access to files. Commands still follow your other permission rules.
+
+The repository also stays free of nested checkouts, which tools that search folders recursively would otherwise find.
+
+If you sandbox an agent to the worktrees folder alone, remember that commits still write to the main repository's `.git`, so it needs that path, too.
 
 You could go further and group everything, with `sprout/main` and `sprout/pr421` side by side in one parent folder. That's tidy for a fresh clone, but an existing checkout has to move.
 
