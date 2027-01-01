@@ -3,7 +3,7 @@ layout: post
 title: "Git worktrees for coding agents"
 ---
 
-Two coding agents in one checkout overwrite each other's files, build each other's half-finished code and commit each other's changes. A git worktree gives each of them a folder and a branch of its own, backed by the same repository.
+Multiple coding agents in one checkout overwrite each other's files, build each other's half-finished code and commit each other's changes. A git worktree gives each of them a folder and a branch of its own, backed by the same repository.
 
 Worktrees have been in git since 2015, handy when a hotfix interrupted a feature. With agents, working on several branches at once becomes the normal case.
 
