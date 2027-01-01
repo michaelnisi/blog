@@ -83,7 +83,53 @@ An agent doesn't know your conventions unless you tell it. This rule is in my gl
 
 The example path helps, because it leaves nothing to interpret.
 
-The rule covers worktrees that the agent creates with `git worktree add`. Claude Code's own `claude --worktree` and its isolated subagents use `.claude/worktrees/` inside the repository, whatever `CLAUDE.md` says. Add that folder to `.gitignore`, or move it with a `WorktreeCreate` hook. Without such a hook, Claude Code also copies ignored files such as `.env` into these worktrees if you list them in `.worktreeinclude`.
+## Worktrees that Claude Code creates
+
+The rule has a limit. There are two ways a worktree comes about:
+
+- **The agent runs `git worktree add`.** It picks the path itself, so it reads your rule and follows it.
+- **Claude Code creates it.** This happens when you start a session with `claude --worktree reminders`, or when a subagent is set to work in isolation. Here the program picks the path, not the model, so the rule in `CLAUDE.md` has no effect. The worktree ends up inside the repository, in `.claude/worktrees/reminders`.
+
+The simple answer is to accept the second location and add `.claude/worktrees/` to your `.gitignore`, so the copies don't show up as untracked files. List ignored files the agent needs, such as `.env`, in a `.worktreeinclude` file in the project root, and Claude Code copies them into each worktree it creates.
+
+To have all worktrees in one place, replace that step with a hook, a script that Claude Code runs instead of creating the worktree itself. It receives the name as JSON and prints the path of the folder it made:
+
+```bash
+#!/bin/bash
+set -euo pipefail
+
+name=$(jq -r .name)
+repo=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
+path="$repo-worktrees/$name"
+
+if [ ! -d "$path" ]; then
+    git fetch origin >&2
+    git worktree add --no-track -b "$name" "$path" origin/main >&2
+fi
+
+echo "$path"
+```
+
+Save it as `~/.claude/hooks/create-worktree.sh` and register it in `~/.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "WorktreeCreate": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/create-worktree.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+With the hook in place, Claude Code ignores `.worktreeinclude`, so copy files such as `.env` in the script. It also leaves the branch behind when it removes the worktree.
 
 ## Review in a worktree, too
 
@@ -120,3 +166,4 @@ If someone deleted the folder by hand, `git worktree list` marks it as prunable 
 - [git-worktree](https://git-scm.com/docs/git-worktree), Git documentation
 - [Git Worktree Best Practices](https://www.gitworktree.org/guides/best-practices), GitWorktree.org
 - [Run parallel sessions with worktrees](https://code.claude.com/docs/en/worktrees), Claude Code documentation
+- [WorktreeCreate](https://code.claude.com/docs/en/hooks#worktreecreate), Claude Code hooks reference
