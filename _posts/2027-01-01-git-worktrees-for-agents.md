@@ -13,10 +13,10 @@ Start each task from a fresh `main`:
 
 ```bash
 git fetch origin
-git worktree add --no-track -b reminders ../sprout-worktrees/reminders origin/main
+git worktree add --no-track -b reminders .claude/worktrees/reminders origin/main
 ```
 
-This creates the branch `reminders` and checks it out in `../sprout-worktrees/reminders`. Without `origin/main`, the branch starts at whatever you have checked out, which may be another agent's unfinished work. `--no-track` keeps `origin/main` from becoming the new branch's upstream.
+This creates the branch `reminders` and checks it out in `.claude/worktrees/reminders`. Without `origin/main`, the branch starts at whatever you have checked out, which may be another agent's unfinished work. `--no-track` keeps `origin/main` from becoming the new branch's upstream.
 
 Git refuses to check out a branch that another worktree is using. Agents like to solve that with `--force`. Tell them to make a new branch instead.
 
@@ -24,43 +24,45 @@ Keep the main checkout clean and leave it to yourself. It's where you merge and 
 
 ## Pick one place for them
 
-An agent that creates worktrees as loose siblings, such as `../sprout-reminders` and `../sprout-pr421`, asks for access every time. Each one is a new path outside the folder it was started in.
+Left alone, an agent tends to create worktrees as siblings, such as `../sprout-reminders` and `../sprout-pr421`. That's the common convention, and git's manual does it, too. But each sibling is a new path outside the folder the agent was started in, so it asks for access every time.
 
-So I keep them all in one folder next to the repository, named after it:
+I keep them in `.claude/worktrees/`, inside the repository:
 
 ```text
-swift/
-├── sprout/
-└── sprout-worktrees/
-    ├── reminders/
-    └── pr421/
+sprout/
+├── .claude/
+│   └── worktrees/
+│       ├── reminders/
+│       └── pr421/
+└── Sources/
 ```
 
-Now there's a single path to approve, and it covers worktrees that don't exist yet. In Claude Code, add it to the project's `.claude/settings.local.json`:
+The agent already has access to this folder, so there's nothing more to grant. It's also where Claude Code puts the worktrees it creates itself, when you start a session with a name or when subagents work in isolation:
 
-```json
-{
-  "permissions": {
-    "additionalDirectories": ["../sprout-worktrees"]
-  }
-}
+```bash
+claude --worktree reminders
 ```
 
-For a single session, `claude --add-dir ../sprout-worktrees` does the same. Both grant access to files. Commands still follow your other permission rules.
+The price is checkouts nested inside your repository. Tell git to ignore them, once for all your projects:
 
-The repository also stays free of nested checkouts, which tools that search folders recursively would otherwise find.
+```bash
+mkdir -p ~/.config/git
+echo ".claude/worktrees/" >> ~/.config/git/ignore
+```
 
-If you sandbox an agent to the worktrees folder alone, remember that commits still write to the main repository's `.git`, so it needs that path, too.
+If you've set `core.excludesFile`, add the line to that file instead. Search tools that respect `.gitignore` skip the copies as well. Linters and formatters may need their own exclusion.
 
-You could go further and group everything, with `sprout/main` and `sprout/pr421` side by side in one parent folder. That's tidy for a fresh clone, but an existing checkout has to move.
+If you use several agents, or open worktrees in Xcode a lot, a `sprout-worktrees/` folder next to the repository works, too. Add it to `permissions.additionalDirectories` in Claude Code's settings, and you grant access only once there as well.
 
 ## Prepare the new checkout
 
 A worktree contains only tracked files. Your `.env`, local configuration and installed dependencies aren't there, and an agent that can't build will start to improvise. Put the setup in a script and have the agent run it first. At its simplest, from inside the new worktree:
 
 ```bash
-cp ../../sprout/.env .
+cp ../../../.env .
 ```
+
+For worktrees that Claude Code creates, list such files in a `.worktreeinclude` file in the project root, and it copies them for you.
 
 ## Know what is still shared
 
@@ -75,61 +77,13 @@ Xcode names its derived data folder after the project's name and location, so ea
 
 ## Write it down for the agent
 
-An agent doesn't know your conventions unless you tell it. This rule is in my global `CLAUDE.md`, which Claude Code reads in every project:
+`claude --worktree` and isolated subagents use `.claude/worktrees/` by default. An agent that runs `git worktree add` picks the path itself. A rule in my global `CLAUDE.md`, which Claude Code reads in every project, sends it to the same place:
 
 ```markdown
-- Worktrees go in a `<repo>-worktrees/` folder next to the repository — e.g. `~/swift/sprout-worktrees/pr421`
+- Worktrees go in `.claude/worktrees/` inside the main checkout — e.g. `~/swift/sprout/.claude/worktrees/pr421`
 ```
 
 The example path helps, because it leaves nothing to interpret.
-
-## Worktrees that Claude Code creates
-
-The rule has a limit. There are two ways a worktree comes about:
-
-- **The agent runs `git worktree add`.** It picks the path itself, so it reads your rule and follows it.
-- **Claude Code creates it.** This happens when you start a session with `claude --worktree reminders`, or when a subagent is set to work in isolation. Here the program picks the path, not the model, so the rule in `CLAUDE.md` has no effect. The worktree ends up inside the repository, in `.claude/worktrees/reminders`.
-
-The simple answer is to accept the second location and add `.claude/worktrees/` to your `.gitignore`, so the copies don't show up as untracked files. List ignored files the agent needs, such as `.env`, in a `.worktreeinclude` file in the project root, and Claude Code copies them into each worktree it creates.
-
-To have all worktrees in one place, replace that step with a hook, a script that Claude Code runs instead of creating the worktree itself. It receives the name as JSON and prints the path of the folder it made:
-
-```bash
-#!/bin/bash
-set -euo pipefail
-
-name=$(jq -r .name)
-repo=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
-path="$repo-worktrees/$name"
-
-if [ ! -d "$path" ]; then
-    git fetch origin >&2
-    git worktree add --no-track -b "$name" "$path" origin/main >&2
-fi
-
-echo "$path"
-```
-
-Save it as `~/.claude/hooks/create-worktree.sh` and register it in `~/.claude/settings.json`:
-
-```json
-{
-  "hooks": {
-    "WorktreeCreate": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash ~/.claude/hooks/create-worktree.sh"
-          }
-        ]
-      }
-    ]
-  }
-}
-```
-
-With the hook in place, Claude Code ignores `.worktreeinclude`, so copy files such as `.env` in the script. It also leaves the branch behind when it removes the worktree.
 
 ## Review in a worktree, too
 
@@ -137,7 +91,7 @@ An agent that reviews a pull request reads more than the diff. It opens files by
 
 ```bash
 git fetch origin pull/421/head
-git worktree add --detach ../sprout-worktrees/pr421 FETCH_HEAD
+git worktree add --detach .claude/worktrees/pr421 FETCH_HEAD
 ```
 
 ## Merge one at a time
@@ -151,7 +105,7 @@ Give agents tasks that touch different parts of the app. Merge one branch, updat
 Remove the worktree once its branch is merged:
 
 ```bash
-git worktree remove ../sprout-worktrees/reminders
+git worktree remove .claude/worktrees/reminders
 git branch -d reminders
 ```
 
@@ -166,4 +120,3 @@ If someone deleted the folder by hand, `git worktree list` marks it as prunable 
 - [git-worktree](https://git-scm.com/docs/git-worktree), Git documentation
 - [Git Worktree Best Practices](https://www.gitworktree.org/guides/best-practices), GitWorktree.org
 - [Run parallel sessions with worktrees](https://code.claude.com/docs/en/worktrees), Claude Code documentation
-- [WorktreeCreate](https://code.claude.com/docs/en/hooks#worktreecreate), Claude Code hooks reference
