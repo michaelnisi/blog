@@ -94,6 +94,25 @@ git fetch origin pull/421/head
 git worktree add --detach .claude/worktrees/pr421 FETCH_HEAD
 ```
 
+## Look at it in Xcode
+
+An Xcode window doesn't switch between worktrees. To edit alongside the agent, open the worktree as a project of its own:
+
+```bash
+xed .claude/worktrees/reminders
+```
+
+Finder hides `.claude`, so this is easier than the Open dialog. Check the branch in the toolbar, because both windows show the same project name.
+
+For a quick look or a run in the simulator, bring the agent's commits into your main checkout instead. The open window follows, and you keep your derived data:
+
+```bash
+git switch --detach reminders
+git switch main
+```
+
+The first command shows the agent's work, the second takes you back. Without `--detach`, git refuses, because the worktree is using the branch. You see only what the agent has committed.
+
 ## Merge one at a time
 
 Worktrees don't prevent conflicts, they postpone them until you merge. Even a clean merge can break the build, when one agent renames a function and another adds a call to the old name.
