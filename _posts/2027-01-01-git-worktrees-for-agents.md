@@ -36,6 +36,16 @@ swift/
 
 The repository stays free of nested checkouts, which tools that search folders recursively would otherwise find, and the parent folder doesn't fill up with one sibling per branch.
 
+It also gives an agent a single path to all worktrees, including those you haven't created yet. An agent working in the main checkout needs access to just one more folder:
+
+```bash
+claude --add-dir ../sprout-worktrees
+```
+
+With worktrees scattered next to the repository, you'd grant access to each one, or to the parent folder and every other project in it. If you sandbox an agent to the worktrees folder alone, remember that commits still write to the main repository's `.git`, so it needs that path, too.
+
+You could go further and group everything, with `sprout/main` and `sprout/pr421` side by side in one parent folder. That's tidy for a fresh clone, but an existing checkout has to move.
+
 ## Prepare the new checkout
 
 A worktree contains only tracked files. Your `.env`, local configuration and installed dependencies aren't there, and an agent that can't build will start to improvise. Put the setup in a script and have the agent run it first. At its simplest, from inside the new worktree:
