@@ -13,36 +13,35 @@ Start each task from a fresh `main`:
 
 ```bash
 git fetch origin
-git worktree add --no-track -b reminders ../sprout-reminders origin/main
+git worktree add --no-track -b reminders ../sprout-worktrees/reminders origin/main
 ```
 
-This creates the branch `reminders` and checks it out next to the main checkout, in `../sprout-reminders`. Without `origin/main`, the branch starts at whatever you have checked out, which may be another agent's unfinished work. `--no-track` keeps `origin/main` from becoming the new branch's upstream.
+This creates the branch `reminders` and checks it out in `../sprout-worktrees/reminders`. Without `origin/main`, the branch starts at whatever you have checked out, which may be another agent's unfinished work. `--no-track` keeps `origin/main` from becoming the new branch's upstream.
 
 Git refuses to check out a branch that another worktree is using. Agents like to solve that with `--force`. Tell them to make a new branch instead.
 
-Keep the main checkout clean and leave it to yourself. It's where you review, merge and start new worktrees.
+Keep the main checkout clean and leave it to yourself. It's where you merge and start new worktrees.
 
 ## Pick one place for them
 
-The usual advice is to put worktrees next to the repository, named after project and branch, and never inside it. Tools that search folders recursively would find every file twice.
+I keep worktrees in a folder next to the repository, named after it:
 
-Claude Code does put them inside, in `.claude/worktrees/`:
-
-```bash
-claude --worktree reminders
+```text
+swift/
+├── sprout/
+└── sprout-worktrees/
+    ├── reminders/
+    └── pr421/
 ```
 
-That works if you add the folder to `.gitignore`. Either place is fine, but choose one, so that you and your agents know where to look.
+The repository stays free of nested checkouts, which tools that search folders recursively would otherwise find, and the parent folder doesn't fill up with one sibling per branch.
 
 ## Prepare the new checkout
 
-A worktree contains only tracked files. Your `.env`, local configuration and installed dependencies aren't there, and an agent that can't build will start to improvise. Put the setup in a script and have the agent run it first.
+A worktree contains only tracked files. Your `.env`, local configuration and installed dependencies aren't there, and an agent that can't build will start to improvise. Put the setup in a script and have the agent run it first. At its simplest, from inside the new worktree:
 
-For ignored files, Claude Code reads a `.worktreeinclude` file in the project root and copies what it lists into each worktree it creates:
-
-```text
-.env
-Config/Local.xcconfig
+```bash
+cp ../../sprout/.env .
 ```
 
 ## Know what is still shared
@@ -58,9 +57,24 @@ Xcode names its derived data folder after the project's name and location, so ea
 
 ## Write it down for the agent
 
-An agent doesn't know your conventions unless you tell it. I added a rule to my global `CLAUDE.md`, which Claude Code reads in every project:
+An agent doesn't know your conventions unless you tell it. This rule is in my global `CLAUDE.md`, which Claude Code reads in every project:
 
-<!-- TODO: Michael's worktree rule from ~/.claude/CLAUDE.md goes here. -->
+```markdown
+- Worktrees go in a `<repo>-worktrees/` folder next to the repository — e.g. `~/swift/sprout-worktrees/pr421`
+```
+
+The example path helps, because it leaves nothing to interpret.
+
+The rule covers worktrees that the agent creates with `git worktree add`. Claude Code's own `claude --worktree` and its isolated subagents use `.claude/worktrees/` inside the repository, whatever `CLAUDE.md` says. Add that folder to `.gitignore`, or move it with a `WorktreeCreate` hook. Without such a hook, Claude Code also copies ignored files such as `.env` into these worktrees if you list them in `.worktreeinclude`.
+
+## Review in a worktree, too
+
+An agent that reviews a pull request reads more than the diff. It opens files by path, and in the main checkout those are the files on `main`. Fetch the pull request into a worktree and let the agent review it there:
+
+```bash
+git fetch origin pull/421/head
+git worktree add --detach ../sprout-worktrees/pr421 FETCH_HEAD
+```
 
 ## Merge one at a time
 
@@ -73,7 +87,7 @@ Give agents tasks that touch different parts of the app. Merge one branch, updat
 Remove the worktree once its branch is merged:
 
 ```bash
-git worktree remove ../sprout-reminders
+git worktree remove ../sprout-worktrees/reminders
 git branch -d reminders
 ```
 
